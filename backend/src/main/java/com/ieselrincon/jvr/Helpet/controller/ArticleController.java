@@ -49,7 +49,7 @@ public class ArticleController {
 
 
     @PutMapping("/{id}")
-    ResponseEntity<Article> updateAircraft(
+    ResponseEntity<Article> updateArticle(
             @PathVariable long id,
             @Valid @RequestBody ArticleDto.articlePayload payload){
         Article updatedAircraft = articleService.updateArticle( id, payload);
@@ -57,7 +57,7 @@ public class ArticleController {
     }
 
     @DeleteMapping("/{id}")
-    void deleteAircraft(@PathVariable Long id){
+    void deleteArticle(@PathVariable Long id){
         articleService.deleteArticle(id);
     }
 

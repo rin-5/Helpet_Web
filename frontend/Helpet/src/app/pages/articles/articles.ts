@@ -6,6 +6,8 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -36,7 +38,10 @@ export class Articles {
   totalElements = computed(() => {
     return this.articleResource.value()?.total ?? 0;
   });
-  articleService = inject(ArticleService);
+
+  private articleService = inject(ArticleService);
+  private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
 
   ngOnInit() {
     this.articleResource.reload();

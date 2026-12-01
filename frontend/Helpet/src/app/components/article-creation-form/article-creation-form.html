@@ -1,0 +1,54 @@
+<mat-dialog-content class="create-form">
+  <h1>{{ isEditingEnabled() ? 'Edit an existing aircraft' : 'Add a new aircraft'}}</h1>
+  <form [formGroup]="articleForm" class="aircraft-form" (ngSubmit)="onSubmit()">
+    <mat-form-field class="article-full-width">
+      <mat-label>Author</mat-label>
+      <input id="author" formControlName="author" type="text" matInput placeholder="The name you'll post the article under">
+      @if (articleForm.controls.author.invalid) {
+        <mat-error>{{authorErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="aircraft-full-width">
+      <mat-label>Title</mat-label>
+      <input id="title" formControlName="title" type="text" matInput placeholder="Your article's title">
+      @if (articleForm.controls.title.invalid){
+        <mat-error>{{titleErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="aircraft-full-width">
+      <mat-label>Category</mat-label>
+      <input id="category" formControlName="category" type="text" matInput placeholder="Can be: Dogs, Cats, Birds, Reptiles, Rodent">
+      @if (articleForm.controls.category.invalid){
+        <mat-error>{{categoryErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="aircraft-full-width">
+      <mat-label>Description</mat-label>
+      <input id="text" formControlName="text" matInput placeholder="Your article's text">
+      @if (articleForm.controls.text.invalid){
+        <mat-error>{{textErrorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="aircraft-full-width">
+      <mat-label>Description</mat-label>
+      <input id="text" formControlName="text" matInput placeholder="For testing purposes, please input './assets/card_test.png'. This is optional, but recommended.">
+    </mat-form-field>
+
+    <mat-form-field class="aircraft-full-width">
+      <mat-label>Description</mat-label>
+      <input id="text" formControlName="text" matInput placeholder="Your article's text">
+      <mat-error>{{textErrorMessage()}}</mat-error>
+    </mat-form-field>
+    <br>
+    <h3>*All fields are required.</h3>
+
+    <mat-dialog-actions>
+      <button type="submit" mat-raised-button [disabled]="!articleForm.valid">Submit</button>
+      <button mat-raised-button type="button" mat-dialog-close>Cancel</button>
+    </mat-dialog-actions>
+  </form>
+</mat-dialog-content>

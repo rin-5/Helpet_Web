@@ -1,0 +1,15 @@
+.article-form {
+  min-width: 50px;
+  max-width: 300px;
+  width: 100%;
+  padding-top:15px;
+  padding-left:3rem;
+}
+
+article-full-width {
+  width: 100%;
+}
+
+.create-form {
+  padding-top:3rem;
+}

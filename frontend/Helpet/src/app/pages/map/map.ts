@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-map',
+  selector: 'app-vet',
   styleUrl: './map.css',
   templateUrl: './map.html',
 })

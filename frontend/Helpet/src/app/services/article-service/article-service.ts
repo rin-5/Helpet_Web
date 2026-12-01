@@ -37,6 +37,19 @@ export class ArticleService {
   getById(id: number): Observable<Article> {
     return this.http.get<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/` + id);
   }
+
+  create(data: Omit<Article, 'id'>):Observable<Article> {
+    return this.http.post<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}`, data);
+  }
+
+  edit(data: Omit<Article, 'id'>, id:number):Observable<Article> {
+    return this.http.put<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/`+id, data);
+  }
+
+  delete(id:string):Observable<Article> {
+    return this.http.delete<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/`+id);
+  }
+
   private mockupArticleData = signal<Article[]>([
     {
       id: 0,
