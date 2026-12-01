@@ -1,5 +1,5 @@
 <mat-dialog-content class="create-form">
-  <h1>{{ isEditingEnabled() ? 'Edit an existing aircraft' : 'Add a new aircraft'}}</h1>
+  <h1>{{ isEditingEnabled() ? 'Edit an existing article' : 'Add a new article'}}</h1>
   <form [formGroup]="articleForm" class="aircraft-form" (ngSubmit)="onSubmit()">
     <mat-form-field class="article-full-width">
       <mat-label>Author</mat-label>
