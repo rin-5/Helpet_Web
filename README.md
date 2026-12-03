@@ -2,22 +2,79 @@
 The Web version of Helpet, a website designed to help owners with getting information for their little critters without having to do multiple searches to make sure that the information you get is safe.
 This webpage is still on a prototyped version, as the connection to the database and other things haven't been added yet.
 
-## How To Install
+## Prerrequisites
+To run this project, you'll need:
+- MySQL and Tomcat installed (Use of XAMPP is recommended!)
+- An IDE (IntelliJ IDEA Community is highly recommended)
+## How To Install (IntelliJ IDEA)
+This tutorial was made with IntelliJ IDEA in mind. The Spring Application running method should change depending on what your IDE is, so if you're going to use any other IDE, please check how to run Spring apps there.
 In order to install this project, make sure to open a Git Terminal (Or your terminal of choice) on a folder, and type in
 ```
 git clone https://github.com/rin-5/Helpet_Web.git
 ```
-Once the project is installed to your folder, navigate to frontend/Helpet and run the following commands:
+
+With this, you'll have the project installed with all its necessary dependencies.
+Before you run the frontend, you ***need*** to run the backend beforehand.
+### Step 1: Running the Database
+First, ensure that MySQL is running and open a terminal. In this case, we'll be using XAMPP's MySQL/MariaDB incorporated terminal.
+Grab the route of the SQL file you have saved in ``{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql``.
+Once that's done, input in the terminal the following commands:
+```
+mysqldump -u root -p helpet < {your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql
+```
+If all goes well, you'll have a database saved as "helpet".
+
+### Step 2: Running the Springboot backend
+Then, while your database is running, you need to run the Springboot web server. It runs on a Tomcat port. 
+Without getting into any more technicalities, you launch it by opening the project (in the root folder, which coincidentally is this one!) in an IDE and running the java HelpetAplication.
+If all goes well, you should have the HelpetApplication running.
+
+### Step 3: Running the Angular Website
+There are two different ways to run the website:
+
+### 3.1. Development Version
+Navigate to the Angular folder (The trailing slashes will be \ or / depending on if you use Windows or Unix-based systems):
+```
+cd .\frontend\Helpet
+```
+And then, install the dependencies with npm:
 ```
 npm install
 ```
+To run the Angular project, you'll need to have this:
 ```
 ng serve
 ```
 And, the website will open at [http:/localhost:4200](http:/localhost:4200). There, you can navigate through the website via the footer or the header.
 
+This version is very heavy on resources, as Angular has several tools that bring down performance scores like Lighthouse's, and it also does not load any Service Workers.
+In order to run the PWA and the most optimal version, you have to *build* the application.
+
+### 3.2. Building the Application
+Navigate to the Angular folder (The trailing slashes will be \ or / depending on if you use Windows or Unix-based systems):
+```
+cd .\frontend\Helpet
+```
+Install the dependencies with npm.
+```
+npm install
+```
+After this, build the app.
+```
+npm run build
+```
+This builds the optimized version of the website with the PWA incorporated:
+```
+npm run build
+```
+Finally, you need to run the production version of the app:
+```
+npm run start:prod
+```
+
 ![Home Screen](assets/sc1.png)
 ![Article View](assets/sc2.png)
 ## This project was made with...
-
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white)
 ![Angular v22](https://img.shields.io/badge/Angular-22-DD0031?style=flat&logo=angular&logoColor=white)
+![Java 21+](https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
