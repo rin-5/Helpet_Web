@@ -39,15 +39,17 @@ export class ArticleService {
   }
 
   create(data: Omit<Article, 'id'>):Observable<Article> {
-    return this.http.post<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}`, data);
+    return this.http.post<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}`, data, { withCredentials: true});
   }
 
   edit(data: Omit<Article, 'id'>, id:number):Observable<Article> {
-    return this.http.put<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/`+id, data);
+    return this.http.put<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/`+id, data, { withCredentials: true});
   }
 
   delete(id:string):Observable<Article> {
-    return this.http.delete<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/`+id);
+    return this.http.delete<Article>(`${this.API_BASE_URL}/${this.ARTICLE_ENDPOINT}/` + id, {
+      withCredentials: true,
+    });
   }
 
   private mockupArticleData = signal<Article[]>([
@@ -81,7 +83,7 @@ export class ArticleService {
     },
   ]);
   getArticleById(id: number) {
-    return this.mockupArticleData().find((article) => article.id === id);
+    return this.getById(id);
   }
 
   getArticles() {

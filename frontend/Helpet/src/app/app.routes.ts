@@ -1,63 +1,53 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { Articles } from './pages/articles/articles';
-import { Forum } from './pages/forum/forum';
-import { MyForum } from './pages/my-forum/my-forum';
-import { User } from './pages/user/user';
-import { NotFound } from './pages/not-found/not-found';
-import { ArticleDetailed } from './pages/articles/article-detailed/article-detailed';
-import { PostView } from './pages/forum/post-view/post-view';
-import { MapComponent } from './pages/map/map';
-import { SignUp } from './pages/sign-up/sign-up';
-import { SignIn } from './pages/sign-in/sign-in';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Home
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
     path: 'home',
-    component: Home
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
     path: 'articles',
-    component: Articles
+    loadComponent: () => import('./pages/articles/articles').then((m) => m.Articles),
   },
   {
-    path:'articles/view/:id',
-    component: ArticleDetailed
+    path: 'articles/view/:id',
+    loadComponent: () =>
+      import('./pages/articles/article-detailed/article-detailed').then((m) => m.ArticleDetailed),
   },
   {
     path: 'forum',
-    component: Forum
+    loadComponent: () => import('./pages/forum/forum').then((m) => m.Forum),
   },
   {
     path: 'my-forum',
-    component: MyForum
+    loadComponent: () => import('./pages/my-forum/my-forum').then((m) => m.MyForum),
   },
   {
     path: 'post/:id',
-    component: PostView
+    loadComponent: () => import('./pages/forum/post-view/post-view').then((m) => m.PostView),
   },
   {
     path: 'map',
-    component: MapComponent
+    loadComponent: () => import('./pages/map/map').then((m) => m.MapComponent),
   },
   {
     path: 'user',
-    component: User
+    loadComponent: () => import('./pages/user/user').then((m) => m.User),
   },
   {
     path: 'sign-up',
-    component: SignUp
+    loadComponent: () => import('./pages/sign-up/sign-up').then((m) => m.SignUp),
   },
   {
     path: 'sign-in',
-    component: SignIn
+    loadComponent: () => import('./pages/sign-in/sign-in').then((m) => m.SignIn),
   },
   {
     path: '**',
-    component: NotFound
-  }
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
 ];

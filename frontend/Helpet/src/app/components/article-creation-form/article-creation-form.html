@@ -1,6 +1,6 @@
 <mat-dialog-content class="create-form">
   <h1>{{ isEditingEnabled() ? 'Edit an existing article' : 'Add a new article'}}</h1>
-  <form [formGroup]="articleForm" class="aircraft-form" (ngSubmit)="onSubmit()">
+  <form [formGroup]="articleForm" class="article-form" (ngSubmit)="onSubmit()">
     <mat-form-field class="article-full-width">
       <mat-label>Author</mat-label>
       <input id="author" formControlName="author" type="text" matInput placeholder="The name you'll post the article under">
@@ -9,7 +9,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field class="aircraft-full-width">
+    <mat-form-field class="article-full-width">
       <mat-label>Title</mat-label>
       <input id="title" formControlName="title" type="text" matInput placeholder="Your article's title">
       @if (articleForm.controls.title.invalid){
@@ -17,7 +17,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field class="aircraft-full-width">
+    <mat-form-field class="article-full-width">
       <mat-label>Category</mat-label>
       <input id="category" formControlName="category" type="text" matInput placeholder="Can be: Dogs, Cats, Birds, Reptiles, Rodent">
       @if (articleForm.controls.category.invalid){
@@ -25,7 +25,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field class="aircraft-full-width">
+    <mat-form-field class="article-full-width">
       <mat-label>Description</mat-label>
       <input id="text" formControlName="text" matInput placeholder="Your article's text">
       @if (articleForm.controls.text.invalid){
@@ -33,15 +33,9 @@
       }
     </mat-form-field>
 
-    <mat-form-field class="aircraft-full-width">
-      <mat-label>Description</mat-label>
-      <input id="text" formControlName="text" matInput placeholder="For testing purposes, please input './assets/card_test.png'. This is optional, but recommended.">
-    </mat-form-field>
-
-    <mat-form-field class="aircraft-full-width">
-      <mat-label>Description</mat-label>
-      <input id="text" formControlName="text" matInput placeholder="Your article's text">
-      <mat-error>{{textErrorMessage()}}</mat-error>
+    <mat-form-field class="article-full-width">
+      <mat-label>Image Link</mat-label>
+      <input id="imageUrl" formControlName="imageUrl" matInput placeholder="Your article's image. './assets/card_test.png'. This is optional, but recommended.">
     </mat-form-field>
     <br>
     <h3>*All fields are required.</h3>

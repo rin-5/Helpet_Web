@@ -4,6 +4,8 @@ import { PostService } from '../../../services/post-service/post-service';
 import { Post } from '../../../models/Post';
 import { ArticleService } from '../../../services/article-service/article-service';
 import { Article } from '../../../models/Article';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { NEVER } from 'rxjs';
 
 @Component({
   imports: [],
@@ -17,25 +19,23 @@ export class ArticleDetailed {
 
   id = input<string>();
 
-  article = computed<Article | undefined>(() => {
-    const currentId = this.id();
-
-    if (currentId === undefined || currentId === '') return undefined;
-    const idNumeric = Number(currentId);
-
-    return this.articleService.getArticleById(idNumeric);
+  articleResource = rxResource({
+    params: () => this.id(),
+    stream: ({ params: currentId }) => {
+      if (!currentId) return NEVER;
+      return this.articleService.getById(Number(currentId));
+    },
   });
+
+  article = computed<Article | undefined>(() => this.articleResource.value());
 
   constructor() {
     effect(() => {
       const currentId = this.id();
-      const currentArticle = this.article();
 
-      if (currentId !== undefined && currentId !== '') {
-        if (currentArticle === undefined) {
-          console.log("The post wasn't found.");
-          this.router.navigate(['/notfound']);
-        }
+      if (currentId && !this.articleResource.isLoading() && this.articleResource.error()) {
+        console.log("The post wasn't found.");
+        this.router.navigate(['/notfound']);
       }
     });
   }

@@ -1,10 +1,17 @@
+@for (article of article(); track article.id) {
 <mat-card class="forum-card" appearance="outlined" [routerLink]="['/articles/view/', id()]">
   <mat-card-header>
-    <div mat-card-avatar class="example-header-image"></div>
+    <div mat-card-avatar class="example-header-image">
+      @if (imageUrl(); as imageUrl) {
+      <img [ngSrc]='imageUrl' width="40" height="40" alt="Post image"/>
+    }
+    </div>
     <mat-card-title>{{ title() }}</mat-card-title>
     <mat-card-subtitle>by {{ author() }} on {{ category() }}</mat-card-subtitle>
   </mat-card-header>
-  @if (imageUrl()) {
-    <img src='imageUrl()' alt="Post image"/>
-  }
+  <mat-card-actions align="end">
+    <button (click)="editArticle($event, article)" matButton>Update</button>
+    <button (click)="removeArticle($event, article.id)" matButton>Delete</button>
+  </mat-card-actions>
 </mat-card>
+}

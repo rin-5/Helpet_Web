@@ -1,6 +1,9 @@
 <div class="article-container">
   <div class="central-container-articles">
     <h1><u>Articles</u></h1>
+    <p>You have to be signed in in order to edit, delete or create articles.</p>
+    <button mat-raised-button (click)="openCreationDialog()" style="margin-right:20px;">Create</button>
+
     <section class="search">
       <mat-form-field>
         <mat-label>Search an article</mat-label>
@@ -9,6 +12,7 @@
       <button (click)="setFilter(filterInput.value)" mat-raised-button class="srch-btn">Filter</button>
       <button (click)="resetFilters()" mat-raised-button class="srch-btn">Remove filters</button>
     </section>
+
     <div class="articles">
       @for (article of paginatedArticleList(); track article.id) {
         <app-article-card
@@ -16,7 +20,10 @@
           [author]="article.author"
           [title]="article.title"
           [category]="article.category"
-          [imageUrl]="article.imageUrl"/>
+          [imageUrl]="article.imageUrl"
+          [article]="[article]"
+        (deleteEvent)="onArticleDeleted($event)"
+        (editArticleEvent)="openEditingDialog($event)"/>
       } @empty {
       <p>No matching article.</p>
     }

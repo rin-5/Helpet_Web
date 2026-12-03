@@ -1,7 +1,10 @@
-import { Component, input } from '@angular/core';
-import { MatCard, MatCardAvatar, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
+import { Component, input, output } from '@angular/core';
+import { MatCard, MatCardActions, MatCardAvatar, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
+import {MatButton} from '@angular/material/button';
+import {Articles} from '../../pages/articles/articles';
+import {Article} from '../../models/Article';
 
 @Component({
   imports: [
@@ -11,6 +14,9 @@ import { NgOptimizedImage } from '@angular/common';
     MatCardTitle,
     MatCardSubtitle,
     RouterLink,
+    MatButton,
+    MatCardActions,
+    NgOptimizedImage,
   ],
   selector: 'app-article-card',
   styleUrl: './article-card.css',
@@ -25,4 +31,17 @@ export class ArticleCard {
     'This is a placeholder description text for a post. You should not be seeing this.',
   );
   imageUrl = input<string | undefined>();
+
+  article = input<Article[]>([]);
+  deleteEvent = output<number>();
+  editArticleEvent = output<Article>();
+
+  editArticle(event: Event, articleToEdit: Article): void {
+    this.editArticleEvent.emit(articleToEdit);
+    event.stopPropagation();
+  }
+  removeArticle(event: Event, id: number) {
+    this.deleteEvent.emit(id);
+    event.stopPropagation();
+  }
 }

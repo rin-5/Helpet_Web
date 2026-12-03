@@ -58,7 +58,7 @@ export class ArticleCreationForm {
       nonNullable: true,
       validators: [
         Validators.required,
-        Validators.pattern('/^(Dogs | Cats | Birds | Lizards | Rodent)$/'),
+        Validators.pattern(/^(Dogs|Cats|Birds|Lizards|Rodent)$/),
       ],
     }),
     text: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -117,12 +117,12 @@ export class ArticleCreationForm {
       if (this.isEditingEnabled() && this.data) {
         this.service.edit(formData, this.data.id).subscribe({
           next: (updateData) => this.dialogRef.close(updateData),
-          error: (err) => console.error('An error has occurred while updating the aircraft: ', err),
+          error: (err) => console.error('An error has occurred while updating the article: ', err),
         });
       } else {
         this.service.create(formData).subscribe({
           next: (newData) => this.dialogRef.close(newData),
-          error: (err) => console.error('An error has occurred while saving the aircraft: ', err),
+          error: (err) => console.error('An error has occurred while saving the article: ', err),
         });
       }
     }
