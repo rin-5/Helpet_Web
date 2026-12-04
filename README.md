@@ -17,16 +17,27 @@ With this, you'll have the project installed with all its necessary dependencies
 Before you run the frontend, you ***need*** to run the backend beforehand.
 ### Step 1: Running the Database
 First, ensure that MySQL is running and open a terminal. In this case, we'll be using XAMPP's MySQL/MariaDB incorporated terminal.
-Grab the route of the SQL file you have saved in ``{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql``.
-Once that's done, input in the terminal the following commands:
+Grab the route of the SQL file you have saved in ``{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db_v2.sql``.
+Then, on the MySQL terminal, input the following command:
 ```
-mysqldump -u root -p helpet < "{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql"
+mysql -u root
+```
+Once you're in, create a database named "helpet":
+```
+CREATE DATABASE IF NOT EXISTS helpet;
+```
+Leave the MariaDB monitor by typing exit, and once that's done, input in the terminal the following commands:
+```
+mysql -u root -p helpet < "{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db_v2.sql"
 ```
 If all goes well, you'll have a database saved as "helpet".
 
 ### Step 2: Running the Springboot backend
 Then, while your database is running, you need to run the Springboot web server. It runs on a Tomcat port. 
-Without getting into any more technicalities, you launch it by opening the project (in the root folder, which coincidentally is this one!) in an IDE and running the java HelpetAplication.
+Without getting into any more technicalities, you launch it by opening the project (in the root folder, which coincidentally is this one!) in an IDE.
+
+Click on backend/src/main/java/com.ieselrincon.jvr.Helpet/HelpetApplication.java and install the latest JDK version (for example, 27) in the message popup that will appear on your screen.
+Wait until it installs, and right-click the file, and select Run "HelpetApplication.main()" to execute the application.
 If all goes well, you should have the HelpetApplication running.
 
 ### Step 3: Running the Angular Website
