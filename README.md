@@ -20,7 +20,7 @@ First, ensure that MySQL is running and open a terminal. In this case, we'll be 
 Grab the route of the SQL file you have saved in ``{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql``.
 Once that's done, input in the terminal the following commands:
 ```
-mysqldump -u root -p helpet < {your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql
+mysqldump -u root -p helpet < "{your route goes here}\Helpet-Web\Helpet_Web\backend\src\main\resources\db\migration\helpet_db.sql"
 ```
 If all goes well, you'll have a database saved as "helpet".
 
@@ -72,8 +72,19 @@ Finally, you need to run the production version of the app:
 npm run start:prod
 ```
 
+## Entity-Relationship Schematics (in Spanish)
+![ER](assets/diagrama_ER.jpg)
+
+## UML Schematics (in Spanish)
+![UML](assets/Helpet_UML.jpg)
+
+## Usage Cases (in Spanish)
+![Usage Cases](assets/casos_uso.png)
+
+## Screencaps
 ![Home Screen](assets/sc1.png)
 ![Article View](assets/sc2.png)
+
 ## This project was made with...
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white)
 ![Angular v22](https://img.shields.io/badge/Angular-22-DD0031?style=flat&logo=angular&logoColor=white)
