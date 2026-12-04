@@ -2,7 +2,7 @@
 The Web version of Helpet, a website designed to help owners with getting information for their little critters without having to do multiple searches to make sure that the information you get is safe.
 This webpage is still on a prototyped version, as the connection to the database and other things haven't been added yet.
 
-## Prerrequisites
+## Prerequisites
 To run this project, you'll need:
 - MySQL and Tomcat installed (Use of XAMPP is recommended!)
 - An IDE (IntelliJ IDEA Community is highly recommended)
@@ -74,7 +74,9 @@ npm run start:prod
 
 ## (Backend) System Description
 The backend was made using Java with Spring Boot as the framework.
-It works by serving a Spring Web application on port 8080 via Tomcat, and uses WebSecurity and a tokenized Cookie authentication system to secure the page and ensure that all CRUD operations save for Read are done only if the request contains a valid token.
+It works by serving a Spring Web application on port 8080 via Tomcat, and uses WebSecurity and a tokenized Cookie authentication system. 
+This is used to secure the page and ensure that all CRUD operations save for Read are done only if the request contains a valid token.
+
 The backend connects to a pre-existing MySQL database called "helpet", as can be seen in the installation guide above this.
 
 ## Entity-Relationship Schematics (in Spanish)
@@ -87,7 +89,7 @@ The backend connects to a pre-existing MySQL database called "helpet", as can be
 ![Usage Cases](assets/casos_uso.png)
 
 ## How do I use the page??
-In the assets/ folder, you can find a PDF titled "AEDT_Manual_Usuario". It's in Spanish, but read it if you need help in using the page.
+In the assets/ folder, you can find a PDF titled [AEDT_Manual_usuario](./assets/AEDT_Manual_Usuario.pdf). It's in Spanish, but read it if you need help in using the page.
 
 ## Screencaps
 ![Home Screen](assets/sc1.png)
