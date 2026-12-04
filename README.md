@@ -72,6 +72,11 @@ Finally, you need to run the production version of the app:
 npm run start:prod
 ```
 
+## (Backend) System Description
+The backend was made using Java with Spring Boot as the framework.
+It works by serving a Spring Web application on port 8080 via Tomcat, and uses WebSecurity and a tokenized Cookie authentication system to secure the page and ensure that all CRUD operations save for Read are done only if the request contains a valid token.
+The backend connects to a pre-existing MySQL database called "helpet", as can be seen in the installation guide above this.
+
 ## Entity-Relationship Schematics (in Spanish)
 ![ER](assets/diagrama_ER.jpg)
 
@@ -80,6 +85,9 @@ npm run start:prod
 
 ## Usage Cases (in Spanish)
 ![Usage Cases](assets/casos_uso.png)
+
+## How do I use the page??
+In the assets/ folder, you can find a PDF titled "AEDT_Manual_Usuario". It's in Spanish, but read it if you need help in using the page.
 
 ## Screencaps
 ![Home Screen](assets/sc1.png)
