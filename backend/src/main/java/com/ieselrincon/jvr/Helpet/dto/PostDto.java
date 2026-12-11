@@ -12,6 +12,8 @@ public class PostDto extends Post {
             @NotBlank(message = "The title is required.")
             @Size(min = 3, message = "The title must have a minimum of 3 characters.")
             String title,
+            @NotBlank(message = "The category is required.")
+            String category,
             @NotBlank(message = "The description of the post cannot be empty.")
             @Size(min = 3,  message = "The description of the post must have a minimum of 3  characters.")
             String description,

@@ -9,9 +9,9 @@ import jakarta.validation.constraints.Size;
 public class ReplyDto extends Reply {
     public record  replyPayload(
             @NotNull(message = "The parent post's ID is required.")
-            int idPost,
+            Integer idPost,
             @NotNull(message = "The reply poster's ID is required.")
-            int idUser,
+            Integer idUser,
             @NotBlank(message = "The reply cannot be empty.")
             @Size(min = 3, message = "The reply must have a minimum of 3 characters.")
             String text

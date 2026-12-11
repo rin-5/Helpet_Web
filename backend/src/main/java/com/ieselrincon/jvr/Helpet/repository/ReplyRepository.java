@@ -1,7 +1,10 @@
 package com.ieselrincon.jvr.Helpet.repository;
 
 import com.ieselrincon.jvr.Helpet.entities.Reply;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ReplyRepository extends JpaRepository<Reply,Integer> {
+    Page<Reply> findByIdPost_Id(Integer postId, Pageable pageable);
 }

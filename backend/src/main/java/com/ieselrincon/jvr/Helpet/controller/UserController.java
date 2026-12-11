@@ -13,10 +13,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -82,5 +79,37 @@ public class UserController {
         return ResponseEntity.ok(Map.of("message","User created successfully!", "token", token));
     }
 
+
+    @PutMapping("/update/{id}")
+    ResponseEntity<?> update(@PathVariable long id, @RequestBody UserDto.UserRegistrationRequest request) {
+        User targetUser = userRepository.findById(Math.toIntExact(id)).orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (targetUser.getUsername() != null) {
+            targetUser.setUsername(request.username());
+        }
+
+        if (targetUser.getNombre() != null) {
+            targetUser.setNombre(request.nombre());
+        }
+
+        if (targetUser.getMail() != null) {
+            targetUser.setMail(request.mail());
+        }
+
+        if (targetUser.getPassword() != null) {
+            targetUser.setPassword(passwordEncoder.encode(request.pwd()));
+        }
+
+        userRepository.save(targetUser);
+
+        return ResponseEntity.ok(Map.of("message","User updated successfully!"));
+    }
+
+    @DeleteMapping("/{id}")
+    void deleteUser(@PathVariable long id) {
+        User user = userRepository.findById(Math.toIntExact(id)).orElseThrow(() -> new RuntimeException("User not found"));
+        userRepository.delete(user);
+        System.out.println("Deleted user "+id);
+    }
 }
 

@@ -32,8 +32,8 @@ public class ArticleController {
 
     @GetMapping("/{id}")
     ResponseEntity<Article> getAircraftById(@PathVariable Long id){
-        Article aircraft = articleService.getArticleById(id);
-        return ResponseEntity.ok(aircraft);
+        Article article = articleService.getArticleById(id);
+        return ResponseEntity.ok(article);
     }
 
 
@@ -52,8 +52,8 @@ public class ArticleController {
     ResponseEntity<Article> updateArticle(
             @PathVariable long id,
             @Valid @RequestBody ArticleDto.articlePayload payload){
-        Article updatedAircraft = articleService.updateArticle( id, payload);
-        return ResponseEntity.ok(updatedAircraft);
+        Article updatedArticle = articleService.updateArticle( id, payload);
+        return ResponseEntity.ok(updatedArticle);
     }
 
     @DeleteMapping("/{id}")
