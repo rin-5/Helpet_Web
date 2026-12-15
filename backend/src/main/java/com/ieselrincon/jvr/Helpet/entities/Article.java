@@ -1,6 +1,9 @@
 package com.ieselrincon.jvr.Helpet.entities;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "articles")
@@ -24,6 +27,10 @@ public class Article {
 
     @Column(name = "imageUrl", length = 100)
     private String imageUrl;
+
+    @CreationTimestamp
+    @Column(name = "published_date", nullable = false, updatable = false)
+    private LocalDate publishedDate;
 
     public Integer getId() {
         return id;
@@ -73,4 +80,11 @@ public class Article {
         this.imageUrl = imageUrl;
     }
 
+    public LocalDate getPublishedDate() {
+        return publishedDate;
+    }
+
+    public void setPublishedDate(LocalDate publishedDate) {
+        this.publishedDate = publishedDate;
+    }
 }
